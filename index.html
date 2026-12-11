@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAID: Intent-Driven Shared Autonomy for Dexterous Teleoperation</title>
+<meta name="description" content="SAID: Intent-Driven Shared Autonomy Enables In-Hand Manipulation in Dexterous Teleoperation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lato:wght@900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
+
+<!-- section nav: on the side on wide screens, a bar on top on narrow ones -->
+<nav class="side-nav" aria-label="Sections">
+  <a href="#overview"><span class="num">01</span><span class="lbl">Overview</span></a>
+  <a href="#method"><span class="num">02</span><span class="lbl">Method</span></a>
+  <a href="#results"><span class="num">03</span><span class="lbl">Results</span></a>
+  <a href="#baseline"><span class="num">04</span><span class="lbl">Baseline</span></a>
+</nav>
+
+<header class="hero">
+  <p class="wordmark">SAID</p>
+  <h1>Intent-Driven Shared Autonomy Enables <br>In-Hand Manipulation in Dexterous Teleoperation</h1>
+  <p class="authors"><span><a href="https://hanyangclarence.github.io/" target="_blank" rel="noopener">Han Yang</a><sup>1</sup></span><span><a href="https://www.linkedin.com/in/ziling-archer-chen/" target="_blank" rel="noopener">Ziling Chen</a><sup>2</sup></span><span><a href="https://www.linkedin.com/in/matteogrimaldi11/" target="_blank" rel="noopener">Matteo Grimaldi</a><sup>2</sup></span><span><a href="https://tongjian121.github.io/" target="_blank" rel="noopener">Tong Jian</a><sup>2</sup></span><span><a href="https://www.linkedin.com/in/greg-freeburn/" target="_blank" rel="noopener">Gregory R. Freeburn</a><sup>2</sup></span><span><a href="https://people.csail.mit.edu/ganchuang/" target="_blank" rel="noopener">Chuang Gan</a><sup>1</sup></span><span><a href="https://www.linkedin.com/in/taoyumit/" target="_blank" rel="noopener">Tao Yu</a><sup>2</sup></span><span><a href="https://www.linkedin.com/in/saleh-nabi-877ba573" target="_blank" rel="noopener">Saleh Nabi</a><sup>2</sup></span></p>
+  <p class="affil"><span><sup>1</sup>University of Massachusetts Amherst</span><span><sup>2</sup>Analog Devices, Inc.</span></p>
+  <!-- TODO: real links -->
+  <div class="links">
+    <a class="btn" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l7 8-7 8M13 20h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>arXiv</a>
+    <span class="btn soon" aria-disabled="true" title="The code is coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Code <small>(coming soon)</small></span>
+  </div>
+</header>
+
+<main>
+
+  <section id="overview">
+    <h2 class="reveal"><span class="num">01</span>Overview</h2>
+    <p class="tldr reveal">We present <span class="said">SAID</span>, a <b>S</b>hared <b>A</b>utonomy via <b>I</b>ntent <b>D</b>ecoding
+      that increases success rate from <b class="accent">4.6%</b> to <b class="accent">67.7%</b> in dexterous teleoperation tasks requiring <b>in-hand manipulation</b>.
+    </p>
+    <div class="demo reveal">
+      <video id="demoVideo" preload="none" playsinline poster="static/images/posters/demo.jpg">
+        <source src="static/videos/demo.mp4" type="video/mp4">
+      </video>
+      <button class="play" id="demoPlay" aria-label="Play the video (with sound)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section id="method">
+    <h2 class="reveal"><span class="num">02</span>Methodology</h2>
+    <div class="block reveal">
+      <p class="eyebrow">General Controller</p>
+      <h3>In simulation, we train a general controller on any-grasp-to-any-grasp tasks.
+          A single controller is trained to handle hundreds of procedurally generated objects, learning general in-hand manipulation skills.
+          The controller is then distilled into a point-cloud-based student policy for real-world deployment.
+      </h3>
+      <figure class="card weak">
+        <video data-auto muted loop playsinline preload="none" poster="static/images/posters/method_teacher.jpg"><source src="static/videos/method_teacher.mp4" type="video/mp4"></video>
+      </figure>
+      <p class="caption">A visualization of any-grasp-to-any-grasp tasks. In each tile, the left hand shows the goal grasp and the right hand is the controlled hand.</p>
+    </div>
+    <div class="block reveal">
+      <p class="eyebrow">Intent Decoder</p>
+      <h3>We model the teleoperator's intent with a discrete motion vocabulary and train an Intent Decoder to classify the hand motion and regress its velocity.
+          The resulting velocity command is sent to the student policy, which executes it on the object.
+      </h3>
+      <figure class="card weak">
+        <video data-auto muted loop playsinline preload="none" poster="static/images/posters/method_pipeline.jpg"><source src="static/videos/method_pipeline.mp4" type="video/mp4"></video>
+      </figure>
+      <p class="caption">A visualization of the full pipeline. On the left is the teleoperator's hand motion.
+        In the middle is the Intent Decoder's output, together with a latching mechanism for more consistent commands.
+        On the right, the student policy executes the command, visualized as pink arrows on the object.
+      </p>
+    </div>
+    <div class="block reveal">
+      <p class="eyebrow">Pipeline Overview</p>
+      <h3>The pipeline figure below summarizes the data flow:
+        (a) We collect paired command and hand motion data to train the Intent Decoder.
+        (b) We train a teacher policy in simulation on any-grasp-to-any-grasp tasks and run the distillation.
+        (c) In the full pipeline, the Intent Decoder predicts the velocity command, and the kinematic retargeting provides the hand goal,
+        which are sent to the student policy to fulfill.
+      </h3>
+      <figure class="pipeline">
+        <a href="static/images/pipeline.webp" target="_blank" rel="noopener" title="Open the full-size figure">
+          <img src="static/images/pipeline.webp" width="4000" height="1566" loading="lazy" decoding="async" alt="Pipeline overview. (a) Collecting paired command and hand motion. (b) Teacher policy training with any grasp to any grasp. (c) Full pipeline: the Intent Decoder and the student policy on the real robot hand.">
+        </a>
+      </figure>
+    </div>
+  </section>
+
+  <section id="results">
+    <h2 class="reveal"><span class="num">03</span>Real-World Results</h2>
+
+    <p class="eyebrow reveal">Full Teleoperation Tasks</p>
+    <h3 class="sub reveal"><span class="said">SAID</span> can be integrated into a common teleoperation pipeline, significantly improving the teleoperator's dexterity.</h3>
+    <div class="grid-2">
+      <figure class="reveal"><div class="card"><video data-auto muted loop playsinline preload="none" poster="static/images/posters/arm_apple.jpg"><source src="static/videos/arm_apple.mp4" type="video/mp4"></video></div>
+      </figure>
+      <figure class="reveal"><div class="card"><video data-auto muted loop playsinline preload="none" poster="static/images/posters/arm_nut.jpg"><source src="static/videos/arm_nut.mp4" type="video/mp4"></video></div>
+      </figure>
+      <figure class="reveal"><div class="card"><video data-auto muted loop playsinline preload="none" poster="static/images/posters/arm_hammer_1.jpg"><source src="static/videos/arm_hammer_1.mp4" type="video/mp4"></video></div>
+      </figure>
+      <figure class="reveal"><div class="card"><video data-auto muted loop playsinline preload="none" poster="static/images/posters/arm_hammer_2.jpg"><source src="static/videos/arm_hammer_2.mp4" type="video/mp4"></video></div>
+      </figure>
+      <figure class="reveal"><div class="card"><video data-auto muted loop playsinline preload="none" poster="static/images/posters/arm_screwdriver_1.jpg"><source src="static/videos/arm_screwdriver_1.mp4" type="video/mp4"></video></div>
+      </figure>
+      <figure class="reveal"><div class="card"><video data-auto muted loop playsinline preload="none" poster="static/images/posters/arm_screwdriver_2.jpg"><source src="static/videos/arm_screwdriver_2.mp4" type="video/mp4"></video></div>
+      </figure>
+    </div>
+
+    <p class="eyebrow reveal">Fixed Hand Tasks</p>
+    <h3 class="sub reveal">With a fixed hand, <span class="said">SAID</span> can perform various in-hand manipulation tasks, such as reposing and rotating objects.</h3>
+    <div class="grid-2">
+      <figure class="reveal"><div class="card"><video data-auto muted loop playsinline preload="none" poster="static/images/posters/fixed_tube.jpg"><source src="static/videos/fixed_tube.mp4" type="video/mp4"></video></div>
+        <figcaption><b>Toothpick tube</b> · Repose with the logo facing front, upright</figcaption></figure>
+      <figure class="reveal"><div class="card"><video data-auto muted loop playsinline preload="none" poster="static/images/posters/fixed_coil.jpg"><source src="static/videos/fixed_coil.mp4" type="video/mp4"></video></div>
+        <figcaption><b>String coil</b> · Repose with the logo facing front, upright</figcaption></figure>
+      <figure class="reveal"><div class="card"><video data-auto muted loop playsinline preload="none" poster="static/images/posters/fixed_screwdriver.jpg"><source src="static/videos/fixed_screwdriver.mp4" type="video/mp4"></video></div>
+        <figcaption><b>Screwdriver</b> · Repose with the logo facing front, horizontal</figcaption></figure>
+      <figure class="reveal"><div class="card"><video data-auto muted loop playsinline preload="none" poster="static/images/posters/fixed_coil_palm_down.jpg"><source src="static/videos/fixed_coil_palm_down.mp4" type="video/mp4"></video></div>
+        <figcaption><b>String coil, palm down</b> · Reel in the string against a pull</figcaption></figure>
+    </div>
+
+    <p class="eyebrow reveal">Skill Diversity</p>
+    <h3 class="sub reveal">With a vocabulary of 10 motions, <span class="said">SAID</span> can express a wide range of manipulation skills, decoded from the teleoperator's hand motion.</h3>
+    <figure class="reveal">
+      <div class="card"><video data-auto muted loop playsinline preload="none" poster="static/images/posters/commands.jpg"><source src="static/videos/commands.mp4" type="video/mp4"></video></div>
+      <figcaption>Rotations, translations, pushes, pulls and holds of the grasped object, commanded by the teleoperator's hand.</figcaption>
+    </figure>
+
+    <p class="eyebrow reveal">Object Diversity</p>
+    <h3 class="sub reveal">Trained on hundreds of procedurally generated objects, our point-cloud-based student controller generalizes to real-world objects
+      with diverse shapes, textures, and weight distributions.
+    </h3>
+    <figure class="roll reveal">
+      <video data-auto muted loop playsinline preload="none" poster="static/images/posters/objects_roll.jpg"><source src="static/videos/objects_roll.mp4" type="video/mp4"></video>
+    </figure>
+  </section>
+
+  <section id="baseline">
+    <h2 class="reveal"><span class="num">04</span>Baseline Comparison</h2>
+    <h3 class="sub reveal">
+      Without shared autonomy, in-hand manipulation is very hard to perform with teleoperation based on kinematic retargeting,
+      due to the lack of force feedback and the morphological difference between the human hand and the robot hand.
+    </h3>
+    <div class="grid-2">
+      <figure class="reveal"><div class="card"><video data-auto muted loop playsinline preload="none" poster="static/images/posters/baseline_sphere.jpg"><source src="static/videos/baseline_sphere.mp4" type="video/mp4"></video></div></figure>
+      <figure class="reveal"><div class="card"><video data-auto muted loop playsinline preload="none" poster="static/images/posters/baseline_coil.jpg"><source src="static/videos/baseline_coil.mp4" type="video/mp4"></video></div></figure>
+    </div>
+  </section>
+
+  <section id="bibtex">
+    <h2 class="reveal">BibTeX</h2>
+    <!-- TODO: the arXiv entry -->
+    <div class="bib reveal">
+      <button class="copy" id="copyBib">Copy</button>
+<pre id="bibText">@article{yang2026said,
+  title   = {Intent-Driven Shared Autonomy Enables In-Hand Manipulation in Dexterous Teleoperation},
+  author  = {Yang, Han and Chen, Ziling and Grimaldi, Matteo and Jian, Tong and Freeburn, Gregory R. and
+             Gan, Chuang and Yu, Tao and Nabi, Saleh},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</pre>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>University of Massachusetts Amherst · Analog Devices, Inc.</p>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="close" id="lbClose" aria-label="Close">
+    <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <figure><video id="lbVideo" controls playsinline loop></video><figcaption id="lbCap"></figcaption></figure>
+</div>
+
+<script src="static/js/main.js"></script>
+</body>
+</html>
