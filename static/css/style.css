@@ -43,7 +43,9 @@ a { color: var(--accent-ink); }
 .authors a:hover { color: var(--accent-ink); background-size: 100% 1.5px; }
 .authors sup, .affil sup { color: var(--accent-ink); font-size: 11px; margin-left: 1px; }
 .authors sup { font-size: 13px; }
-.affil { margin: 12px 0 0; color: var(--muted); font-size: 15.5px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 26px; }
+.affil { margin: 16px 0 0; color: var(--muted); font-size: 15.5px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 34px; }
+.aff { display: inline-flex; align-items: center; gap: 10px; }        /* each affiliation: its logo, then its name */
+.aff img { display: block; height: 36px; width: auto; }
 .affil sup { margin: 0 2px 0 0; }
 .links { margin: 30px 0 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
 .btn {
@@ -193,6 +195,9 @@ footer { padding: 40px 24px 64px; color: var(--muted); font-size: 14px; text-ali
   .hero h1 { font-size: 25px; }
   .tldr { font-size: 18px; }
   .authors { gap: 4px 14px; }   /* the names pair up 2 + 2 + 2 + 2 */
+  .affil { gap: 16px 34px; }
+  .aff { flex-direction: column; gap: 6px; }       /* the logo above its affiliation */
+  .aff img { height: 30px; }
   .hero h1 br { display: none; }
   .grid-2 { grid-template-columns: 1fr; }
   .side-nav a .num { display: none; }
